@@ -16,6 +16,6 @@ class Bookshelf extends Model  //tunggal: bookshelf -> jamak: bookshelves
     // 1 rak buku memiliki banyak buku
     public function books() : HasMany
     {
-        return $this->hasMany(Book::class, 'bokshelf_id', 'id');
+        return $this->hasMany(Book::class, 'bookshelf_id', 'id');
     }
 }

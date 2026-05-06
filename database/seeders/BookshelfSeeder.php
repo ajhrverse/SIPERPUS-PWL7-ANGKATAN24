@@ -14,12 +14,11 @@ class BookshelfSeeder extends Seeder
     public function run(): void
     {
         //data FAKER
-        DB::table('bookshelfs')->insert([
+        DB::table('bookshelves')->insert([
             [
                 //key => value
-                'code' => 'R002',
-                'qty' => '30',
-                'name' => 'Rak Buku Pengetahuan'
+                'code' => 'R001',
+                'name' => 'Rak Novel'
             ],
         ]);
     }

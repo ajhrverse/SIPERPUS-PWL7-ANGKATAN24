@@ -3,10 +3,10 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Hash;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Spatie\Permission\Contracts\Permission;
+use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
 class UserSeeder extends Seeder
@@ -23,16 +23,18 @@ class UserSeeder extends Seeder
         //mahasiswa
         $mahasiswa = Role::create(['name'=> 'mahasiswa']);
 
+        $kbuku = Permission::create(['name' => 'Kelola Buku']);
 
-        Permission::create(['name' => 'Kelala Buku']);
+        // memberikan permission ke role pustakawan
+        $pustakawan->givePermissionTo($kbuku);
 
         User::create([
             'npm' => 5520,
             'username' => 'ujangS',
             'first_name' => 'ujang',
             'last_name' => 'Smit',
-            'email' => 'ujang@gmail.com',
+            'email' => '    ',
             'password' => Hash::make('12345678')
-            ])->assignRole($pustakawan);
+        ])->assignRole($pustakawan);
     }
 }
