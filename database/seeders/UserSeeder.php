@@ -33,7 +33,7 @@ class UserSeeder extends Seeder
             'username' => 'ujangS',
             'first_name' => 'ujang',
             'last_name' => 'Smit',
-            'email' => '    ',
+            'email' => 'ujang@gmail.com',
             'password' => Hash::make('12345678')
         ])->assignRole($pustakawan);
     }
