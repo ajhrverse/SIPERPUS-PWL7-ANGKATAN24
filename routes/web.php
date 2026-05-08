@@ -26,8 +26,16 @@ Route::middleware(['auth', 'role:pustakawan'])->group(function(){
 
 // middleware -> memastikan user yg akses itu yg sudah login
 Route::middleware('auth')->group(function(){
+    // lihat
     Route::get('/books', [BookController::class, 'index'])->name('books.index');
+
+    //create
     Route::get('/books/create', [BookController::class, 'create'])->name('books.create');
+    Route::post('/books/store', [BookController::class, 'store'])->name('books.store');
+
+    //edit
+    Route::get('/books/{id}/edit', [BookController::class, 'edit'])->name('books.edit');
+
 });
 
 require __DIR__.'/auth.php';
