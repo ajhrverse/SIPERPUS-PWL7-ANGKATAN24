@@ -35,6 +35,10 @@ Route::middleware('auth')->group(function(){
 
     //edit
     Route::get('/books/{id}/edit', [BookController::class, 'edit'])->name('books.edit');
+    Route::match(['put', 'patch'], '/books/{id}', [BookController::class, 'update'])->name('books.update');
+
+    // hapus
+    Route::delete('/books/{id}', [BookController::class, 'destroy'])->name('books.destroy');
 
 });
 
