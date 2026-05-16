@@ -20,6 +20,7 @@ class UserSeeder extends Seeder
         //Menambahakn Role pada tabel users
         //role pustakawan
         $pustakawan = Role::create(['name'=> 'pustakawan']);
+        
         //mahasiswa
         $mahasiswa = Role::create(['name'=> 'mahasiswa']);
 
@@ -36,5 +37,14 @@ class UserSeeder extends Seeder
             'email' => 'ujang@gmail.com',
             'password' => Hash::make('12345678')
         ])->assignRole($pustakawan);
+
+        User::create([
+            'npm' => 5520122,
+            'username' => 'enengE',
+            'first_name' => 'eneng',
+            'last_name' => 'Smit',
+            'email' => 'eneng@gmail.com',
+            'password' => Hash::make('12345678')
+        ])->assignRole($mahasiswa);
     }
 }

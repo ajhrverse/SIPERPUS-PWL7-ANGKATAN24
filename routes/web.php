@@ -16,6 +16,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    // lihat
+    Route::get('/books', [BookController::class, 'index'])->name('books.index');
+
+    // print
+    Route::get('/books/print', [BookController::class, 'print'])->name('books.print');
 });
 
 //kelola buku (pustakawan)
@@ -24,14 +29,12 @@ Route::middleware(['auth', 'role:pustakawan'])->group(function(){
     Route::view('/kelolarak', 'kelolarak');
 });
 
-// middleware -> memastikan user yg akses itu yg sudah login
-Route::middleware('auth')->group(function(){
-    // lihat
-    Route::get('/books', [BookController::class, 'index'])->name('books.index');
-
+// middleware -> memastikan user yg akses itu yg sudah login dan role pustakawan
+Route::middleware(['auth', 'role:pustakawan'])->group(function(){
     //create
     Route::get('/books/create', [BookController::class, 'create'])->name('books.create');
     Route::post('/books/store', [BookController::class, 'store'])->name('books.store');
+
 
     //edit
     Route::get('/books/{id}/edit', [BookController::class, 'edit'])->name('books.edit');
@@ -39,6 +42,8 @@ Route::middleware('auth')->group(function(){
 
     // hapus
     Route::delete('/books/{id}', [BookController::class, 'destroy'])->name('books.destroy');
+
+
 
 });
 

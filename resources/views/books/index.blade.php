@@ -9,8 +9,13 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900 dark:text-gray-100">
+                    @hasrole('pustakawan')
                     <x-primary-button tag="a" href="{{ route('books.create') }}">
                         Tambah Data Buku
+                    </x-primary-button>
+                    @endhasrole
+                    <x-primary-button tag="a" href="{{ route('books.print') }}" target="blank">
+                        Print Data Buku
                     </x-primary-button>
                     <br/><br/>
                     <x-table>
@@ -24,7 +29,7 @@
                                 <th>Kota</th>
                                 <th>Cover</th>
                                 <th>Kode Rak</th>
-                                <th>Aksi</th>   
+                                @hasrole('pustakawan')<th>Aksi</th>@endhasrole 
                             </tr>
                         </x-slot>
                     @php $num=1; @endphp
@@ -40,6 +45,7 @@
                                 <img src="{{ asset('storage/cover_buku/'.$book->cover) }}" width="100px" alt="Cover"/>
                             </td>
                             <td>{{ $book->bookshelf->code }}-{{ $book->bookshelf->name }}</td>
+                            @hasrole('pustakawan')
                             <td>
                                 <div class="flex items-center gap-2">
                                     <x-primary-button tag="a" href="{{ route('books.edit', $book->id) }}">
@@ -55,6 +61,7 @@
                                     </form>
                                 </div>
                             </td>
+                            @endhasrole
                         </tr>
                     @endforeach
                     </x-table>
